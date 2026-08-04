@@ -9,6 +9,12 @@ body {
   width: 180px;
   z-index: 100;
 }
+/* html, body, #root {
+  margin: 0;
+  padding: 0;
+  background: black;
+  overflow-x: hidden;
+} */
 
 .login {
   position: relative;
@@ -54,16 +60,27 @@ body {
 }
 
 .login-form input {
-  width: 100%;
-  padding: 0 15px;
-  margin-bottom: 18px;
-  box-sizing: border-box;
-  font-size: 16px;
-  /* font-weight: bold; */
-  background:#333;
-  color: white; 
-  height: 48px;
-  border-radius: 4px;
+  .password-container {
+  position: relative;
+}
+
+.password-container input {
+  padding-right: 45px;
+}
+
+.eye-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #b3b3b3;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.eye-icon:hover {
+  color: white;
+}
 }
 
 .login-form button {

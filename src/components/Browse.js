@@ -1,27 +1,43 @@
 import Header from "./Header";
-import useNowPlayingMovies from "../hooks/useNowPlayingMovies";
 import MainContainer from "./MainContainer";
 import SecondaryContainer from "./SecondaryContainer";
+import GptSearch from "./GptSearch";
+import { useSelector } from "react-redux";
+import useNowPlayingMovies from "../hooks/useNowPlayingMovies";
+import useTopRatedMovies from "../hooks/useTopRatedMovies";
+import useTrendingMovies from "../hooks/useTrendingMovies";
+import useActionMovies from "../hooks/useActionMovies";
+import useComedyMovies from "../hooks/useComedyMovies";
+import useHorrorMovies from "../hooks/useHorrorMovies";
+import useRomanceMovies from "../hooks/useRomanceMovies";
 
 const Browse = () => {
   useNowPlayingMovies();
+  useTopRatedMovies();
+  useTrendingMovies();
+  useActionMovies();
+  useComedyMovies();
+  useHorrorMovies();
+  useRomanceMovies();
+
+  const showGptSearch = useSelector(
+    (store) => store.gpt.showGptSearch
+  );
+
 
   return (
-    <div>
-      <Header />
-      <MainContainer />
-      <SecondaryContainer />
-      {/*
-         Maincontainer
-          - VideoBackground
-          - VideoTitle
-         SecondaryContainer
-          - MovieList * n
-             - cards * n
-      */}
-    </div>
-  );
-};
+  <>
+    <Header />
 
+    {showGptSearch ? (
+      <GptSearch />
+    ) : (
+      <>
+        <MainContainer />
+        <SecondaryContainer />
+      </>
+    )}
+  </>
+)};
 
-export default Browse; 
+export default Browse;
