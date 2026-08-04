@@ -7,101 +7,98 @@ import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { toggleGptSearchView } from "../utils/gptSlice";
 import { SUPPORTED_LANGUAGES } from "../utils/constants";
-// import 
+import { changeLanguage } from "../utils/configSlice";
 
-
- 
 const Header = () => {
   const [showMenu, setShowMenu] = useState(false);
+
   const navigate = useNavigate();
   const dispatch = useDispatch();
-const currentUser = useSelector((store) => store.user);
 
-// const user = useSelector((store) => store.user);
+  const showGptSearch = useSelector(
+    (store) => store.gpt.showGptSearch
+  );
 
-const handleSignOut = () => {
-  signOut(auth)
-    .then(() => {
-      navigate("/");
-    })
-    .catch((error) => {
-      console.error(error);
-    });
-};
+  const handleSignOut = () => {
+    signOut(auth)
+      .then(() => {
+        navigate("/");
+      })
+      .catch((error) => {
+        console.error(error);
+      });
+  };
 
-//  const dispatch = useDispatch();
+  const handleGptSearchClick = () => {
+    dispatch(toggleGptSearchView());
+  };
 
-const handleGptSearchClick = () => {
-  dispatch(toggleGptSearchView());
-};
+  const handleLanguageChange = (e) => {
+    console.log(e.target.value);
+    // Later:
+    dispatch(changeLanguage(e.target.value));
+  };
 
-const handleLanguageChange = (a) => {
-  console.log(a.target.value);
-};
-
-return (
-<div className="header">
+  return (
+    <div className="header">
       {/* Netflix Logo */}
-<img
-  className="logo"
-  src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg"
-  alt="Netflix Logo"
-/>
- <select 
- className="p-2 m-2 bg-gray-900 text-white"
- onChange={handleLanguageChange}
- >
-   {SUPPORTED_LANGUAGES.map((lang) => (
-     <option key ={lang.identifier} value= {lang.identifier}>
-      {lang.name}
-      </option>
+      <img
+        className="logo"
+        src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg"
+        alt="Netflix Logo"
+      />
 
-   ))}
- </select>
+      {/* Right Side */}
+      <div className="flex items-center gap-3 absolute top-5 right-10">
 
-      {/* User Profile */}
-  <div
-    className="flex items-center gap-3 absolute top-5 right-10"
-    onClick={() => setShowMenu(!showMenu)}
+        {/* Language Selector */}
+    <select
+      className="bg-gray-900 text-white px-3 py-2 rounded-lg"
+      onChange={handleLanguageChange}
     >
-  <button
-   onClick={handleGptSearchClick}
-   className="bg-purple-700 hover:bg-purple-800 text-white px-4 py-2 rounded-lg mr-4 font-medium"
-  >    
-  GPT Search
-</button>
-    <img
-      src={userAvatar}
-      alt="User"
-      className="user-avatar"
-     />
+      {SUPPORTED_LANGUAGES.map((lang) => (
+        <option key={lang.identifier} value={lang.identifier}>
+          {lang.name}
+        </option>
+     ))}
+    </select>
 
-        <FaCaretDown className="arrow" />
+        {/* GPT Search Button */}
+        <button
+          type="button"
+          onClick={handleGptSearchClick}
+          className="bg-purple-700 hover:bg-purple-800 text-white px-4 py-2 rounded-lg font-medium"
+          >
+          {showGptSearch? "Homepage" : "GPT Search"}
+        </button>
 
-        {showMenu && (
-          <div className="dropdown">
-            <button onClick={handleSignOut}>
-              Sign Out
-            </button>
-          </div>
-        )}
+        {/* Profile */}
+        <div
+          className="flex items-center cursor-pointer relative"
+          onClick={() => setShowMenu(!showMenu)}
+        >
+          <img
+            src={userAvatar}
+            alt="User"
+            className="user-avatar"
+          />
+
+          <FaCaretDown className="arrow" />
+
+          {showMenu && (
+            <div className="dropdown">
+              <button
+                type="button"
+                onClick={handleSignOut}
+              >
+                Sign Out
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
 };
 
 export default Header;
-
-
-// import React from "react";
-
-// const Header = () => {
-//   return (
-//     <div style={{ background: "blue", color: "white",}}>
-//       <h1>GPT Search</h1>
-//       <button>GPT Search</button>
-//     </div>
-//   );
-// };
-
-// export default Header;

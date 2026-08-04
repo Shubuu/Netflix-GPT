@@ -33,7 +33,7 @@ export const options = {
 };
 
 export const SUPPORTED_LANGUAGES = [
-  {identifier: "en", name: "English"}, 
+  {identifier: "english", name: "English"}, 
   {identifier: "hindi", name: "Hindi"}, 
   {identifier: "spanish", name: "Spanish"}
 ];
