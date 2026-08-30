@@ -26,7 +26,7 @@ const Browse = () => {
 
 
   return (
-  <>
+  <div>
     <Header />
 
     {showGptSearch ? (
@@ -37,7 +37,7 @@ const Browse = () => {
         <SecondaryContainer />
       </>
     )}
-  </>
+  </div>
 )};
 
 export default Browse;

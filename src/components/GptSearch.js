@@ -1,6 +1,7 @@
 import GptSearchBar from "./GptSearchBar";
+import GptMovieSuggestions from "./GptMovieSuggestion";
 
-const GptSearch = () => {
+const GPTSearch = () => {
   return (
     <div className="relative min-h-screen">
       <img
@@ -12,8 +13,9 @@ const GptSearch = () => {
       <div className="fixed inset-0 bg-black/50 -z-10"></div>
 
       <GptSearchBar />
+      <GptMovieSuggestions />
     </div>
   );
 };
 
-export default GptSearch;
+export default GPTSearch;
